@@ -223,6 +223,37 @@ describe('stylesheet transform', () => {
     expect(left.marginLeft).toBe(4);
   });
 
+  test('should keep margin auto value', () => {
+    const margin = expandStyles({ margin: 'auto' });
+
+    expect(margin.marginTop).toBe('auto');
+    expect(margin.marginRight).toBe('auto');
+    expect(margin.marginBottom).toBe('auto');
+    expect(margin.marginLeft).toBe('auto');
+  });
+
+  test('should keep margin axis auto value', () => {
+    const horizontal = expandStyles({ marginHorizontal: 'auto' });
+    const vertical = expandStyles({ marginVertical: 'auto' });
+
+    expect(horizontal.marginLeft).toBe('auto');
+    expect(horizontal.marginRight).toBe('auto');
+    expect(vertical.marginTop).toBe('auto');
+    expect(vertical.marginBottom).toBe('auto');
+  });
+
+  test('should keep per-edge margin auto value', () => {
+    const top = expandStyles({ marginTop: 'auto' });
+    const right = expandStyles({ marginRight: 'auto' });
+    const bottom = expandStyles({ marginBottom: 'auto' });
+    const left = expandStyles({ marginLeft: 'auto' });
+
+    expect(top.marginTop).toBe('auto');
+    expect(right.marginRight).toBe('auto');
+    expect(bottom.marginBottom).toBe('auto');
+    expect(left.marginLeft).toBe('auto');
+  });
+
   test('should process padding shorthand', () => {
     const top = expandStyles({ paddingTop: '1 2 3 4' });
     const right = expandStyles({ paddingRight: '1 2 3 4' });

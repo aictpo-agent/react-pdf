@@ -84,7 +84,10 @@ const processBorders = (key, value) => {
 const processBoxModel = (key, value) => {
   const match = matchBoxModel(value);
 
-  if (match) {
+  // R.match returns [] when there's no numeric token (e.g. 'auto'). Only enter
+  // the box-model expansion when there's an actual match, otherwise fall through
+  // and return the value untouched so keywords like 'auto' survive expansion.
+  if (match.length) {
     if (key.match(/Top$/)) {
       return match[0];
     }
