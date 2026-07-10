@@ -1,0 +1,56 @@
+diff --git a/node_modules/restructure/src/DecodeStream.js b/node_modules/restructure/src/DecodeStream.js
+index 7c12fe7..60516a4 100644
+--- a/node_modules/restructure/src/DecodeStream.js
++++ b/node_modules/restructure/src/DecodeStream.js
+@@ -55,7 +55,7 @@
+         case 'ascii':
+           return this.buffer.toString(encoding, this.pos, this.pos += length);
+         case 'utf16be':
+-          buf = new Buffer(this.readBuffer(length));
++          buf = Buffer.from(this.readBuffer(length));
+           for (i = _i = 0, _ref = buf.length - 1; _i < _ref; i = _i += 2) {
+             byte = buf[i];
+             buf[i] = buf[i + 1];
+diff --git a/node_modules/restructure/src/EncodeStream.js b/node_modules/restructure/src/EncodeStream.js
+index bfba8f6..11a913e 100644
+--- a/node_modules/restructure/src/EncodeStream.js
++++ b/node_modules/restructure/src/EncodeStream.js
+@@ -22,7 +22,7 @@
+         bufferSize = 65536;
+       }
+       EncodeStream.__super__.constructor.apply(this, arguments);
+-      this.buffer = new Buffer(bufferSize);
++      this.buffer = Buffer.alloc(bufferSize);
+       this.bufferOffset = 0;
+       this.pos = 0;
+     }
+@@ -52,7 +52,7 @@
+ 
+     EncodeStream.prototype.flush = function() {
+       if (this.bufferOffset > 0) {
+-        this.push(new Buffer(this.buffer.slice(0, this.bufferOffset)));
++        this.push(Buffer.from(this.buffer.slice(0, this.bufferOffset)));
+         return this.bufferOffset = 0;
+       }
+     };
+@@ -73,9 +73,9 @@
+         case 'ucs2':
+         case 'utf8':
+         case 'ascii':
+-          return this.writeBuffer(new Buffer(string, encoding));
++          return this.writeBuffer(Buffer.from(string, encoding));
+         case 'utf16be':
+-          buf = new Buffer(string, 'utf16le');
++          buf = Buffer.from(string, 'utf16le');
+           for (i = _i = 0, _ref = buf.length - 1; _i < _ref; i = _i += 2) {
+             byte = buf[i];
+             buf[i] = buf[i + 1];
+@@ -131,7 +131,7 @@
+         this.bufferOffset += length;
+         return this.pos += length;
+       } else {
+-        buf = new Buffer(length);
++        buf = Buffer.alloc(length);
+         buf.fill(val);
+         return this.writeBuffer(buf);
+       }
