@@ -10,10 +10,6 @@ const Borders = {
     } = this;
 
     const {
-      borderTopLeftRadius = 0,
-      borderTopRightRadius = 0,
-      borderBottomRightRadius = 0,
-      borderBottomLeftRadius = 0,
       borderTopColor = 'black',
       borderRightColor = 'black',
       borderBottomColor = 'black',
@@ -23,6 +19,23 @@ const Borders = {
       borderBottomStyle = 'solid',
       borderLeftStyle = 'solid',
     } = this.getComputedStyles();
+
+    let {
+      borderTopLeftRadius = 0,
+      borderTopRightRadius = 0,
+      borderBottomRightRadius = 0,
+      borderBottomLeftRadius = 0,
+    } = this.getComputedStyles();
+
+    // Clamp each corner radius to half the shorter side, mirroring the clamp
+    // PDFKit's roundedRect already applies to the background fill. Without this
+    // an over-large radius makes the corner arcs on an edge overlap and the
+    // connecting line reverse direction, drawing crossing border lines.
+    const maxRadius = Math.min(width, height) / 2;
+    borderTopLeftRadius = Math.min(borderTopLeftRadius, maxRadius);
+    borderTopRightRadius = Math.min(borderTopRightRadius, maxRadius);
+    borderBottomRightRadius = Math.min(borderBottomRightRadius, maxRadius);
+    borderBottomLeftRadius = Math.min(borderBottomLeftRadius, maxRadius);
 
     // Save current graphics stack
     this.root.instance.save();
