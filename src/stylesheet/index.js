@@ -9,6 +9,10 @@ const flatten = input => {
   }
 
   const result = input.reduce((acc, style) => {
+    if (Array.isArray(style)) {
+      style = flatten(style);
+    }
+
     if (style) {
       Object.keys(style).forEach(key => {
         if (style[key] !== null && style[key] !== undefined) {

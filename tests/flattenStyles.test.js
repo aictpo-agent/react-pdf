@@ -28,4 +28,14 @@ describe('flatten styles', () => {
 
     return expect(flatten).toEqual({ fontSize: 16, color: 'white' });
   });
+
+  test('should merge nested style arrays with last value winning', () => {
+    const styles = [
+      { fontSize: 16, color: 'white' },
+      [{ color: 'green' }, [{ color: 'blue' }, undefined]],
+    ];
+    const flatten = StyleSheet.flatten(styles);
+
+    return expect(flatten).toEqual({ fontSize: 16, color: 'blue' });
+  });
 });
