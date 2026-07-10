@@ -24,21 +24,38 @@ const Borders = {
       borderLeftStyle = 'solid',
     } = this.getComputedStyles();
 
+    // Clamp corner radii to at most half the box dimensions, mirroring pdfkit's
+    // roundedRect (used by the background fill) so the stroked border and the
+    // fill agree instead of inverting when the radius exceeds width/2 or height/2.
+    const maxRadius = Math.min(width / 2, height / 2);
+    const clampedBorderTopLeftRadius = Math.min(borderTopLeftRadius, maxRadius);
+    const clampedBorderTopRightRadius = Math.min(borderTopRightRadius, maxRadius);
+    const clampedBorderBottomRightRadius = Math.min(
+      borderBottomRightRadius,
+      maxRadius,
+    );
+    const clampedBorderBottomLeftRadius = Math.min(
+      borderBottomLeftRadius,
+      maxRadius,
+    );
+
     // Save current graphics stack
     this.root.instance.save();
 
     // border top
     this.drawHorizontalBorder(
       [
-        left + (borderTopLeftRadius > 0 ? borderTopWidth / 2 : 0),
+        left + (clampedBorderTopLeftRadius > 0 ? borderTopWidth / 2 : 0),
         top + borderTopWidth / 2,
       ],
       [
-        left + width - (borderTopRightRadius > 0 ? borderTopWidth / 2 : 0),
+        left +
+          width -
+          (clampedBorderTopRightRadius > 0 ? borderTopWidth / 2 : 0),
         top + borderTopWidth / 2,
       ],
-      borderTopLeftRadius,
-      borderTopRightRadius,
+      clampedBorderTopLeftRadius,
+      clampedBorderTopRightRadius,
       borderTopWidth,
       borderTopColor,
       borderTopStyle,
@@ -48,14 +65,16 @@ const Borders = {
     this.drawVerticalBorder(
       [
         left + width - borderRightWidth / 2,
-        top + (borderTopRightRadius > 0 ? borderRightWidth / 2 : 0),
+        top + (clampedBorderTopRightRadius > 0 ? borderRightWidth / 2 : 0),
       ],
       [
         left + width - borderRightWidth / 2,
-        top + height - (borderBottomRightRadius > 0 ? borderRightWidth / 2 : 0),
+        top +
+          height -
+          (clampedBorderBottomRightRadius > 0 ? borderRightWidth / 2 : 0),
       ],
-      -borderTopRightRadius,
-      -borderBottomRightRadius,
+      -clampedBorderTopRightRadius,
+      -clampedBorderBottomRightRadius,
       borderRightWidth,
       borderRightColor,
       borderRightStyle,
@@ -66,15 +85,15 @@ const Borders = {
       [
         left +
           width -
-          (borderBottomRightRadius > 0 ? borderBottomWidth / 2 : 0),
+          (clampedBorderBottomRightRadius > 0 ? borderBottomWidth / 2 : 0),
         top + height - borderBottomWidth / 2,
       ],
       [
-        left + (borderBottomLeftRadius > 0 ? borderBottomWidth / 2 : 0),
+        left + (clampedBorderBottomLeftRadius > 0 ? borderBottomWidth / 2 : 0),
         top + height - borderBottomWidth / 2,
       ],
-      -borderBottomRightRadius,
-      -borderBottomLeftRadius,
+      -clampedBorderBottomRightRadius,
+      -clampedBorderBottomLeftRadius,
       borderBottomWidth,
       borderBottomColor,
       borderBottomStyle,
@@ -84,14 +103,16 @@ const Borders = {
     this.drawVerticalBorder(
       [
         left + borderLeftWidth / 2,
-        top + height - (borderBottomLeftRadius > 0 ? borderLeftWidth / 2 : 0),
+        top +
+          height -
+          (clampedBorderBottomLeftRadius > 0 ? borderLeftWidth / 2 : 0),
       ],
       [
         left + borderLeftWidth / 2,
-        top + (borderTopLeftRadius > 0 ? borderLeftWidth / 2 : 0),
+        top + (clampedBorderTopLeftRadius > 0 ? borderLeftWidth / 2 : 0),
       ],
-      borderBottomLeftRadius,
-      borderTopLeftRadius,
+      clampedBorderBottomLeftRadius,
+      clampedBorderTopLeftRadius,
       borderLeftWidth,
       borderLeftColor,
       borderLeftStyle,
