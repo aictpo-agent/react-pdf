@@ -170,6 +170,105 @@ describe('pagination step', () => {
     expect(layout.children.length).toBe(1);
   });
 
+  test('should push fixed node to next page when minPresenceAhead is not met', () => {
+    const root = {
+      type: 'DOCUMENT',
+      children: [
+        {
+          type: 'PAGE',
+          box: {},
+          style: {
+            width: 5,
+            height: 60,
+          },
+          children: [
+            {
+              type: 'VIEW',
+              box: {},
+              style: { height: 40 },
+              props: {},
+              children: [],
+            },
+            {
+              type: 'VIEW',
+              box: {},
+              style: { height: 5 },
+              props: { fixed: true, minPresenceAhead: 30 },
+              children: [],
+            },
+            {
+              type: 'VIEW',
+              box: {},
+              style: { height: 100 },
+              props: {},
+              children: [],
+            },
+          ],
+        },
+      ],
+    };
+
+    const layout = calcLayout(root);
+
+    const isFixed = node => node.props?.fixed === true;
+    const page1 = layout.children[0];
+    const page2 = layout.children[1];
+
+    // The fixed header is not left alone at the bottom of the first page
+    expect(page1.children.some(isFixed)).toBe(false);
+    // It repeats on the page that carries the following content
+    expect(page2.children.some(isFixed)).toBe(true);
+  });
+
+  test('should keep fixed node on every page when minPresenceAhead is not set', () => {
+    const root = {
+      type: 'DOCUMENT',
+      children: [
+        {
+          type: 'PAGE',
+          box: {},
+          style: {
+            width: 5,
+            height: 60,
+          },
+          children: [
+            {
+              type: 'VIEW',
+              box: {},
+              style: { height: 40 },
+              props: {},
+              children: [],
+            },
+            {
+              type: 'VIEW',
+              box: {},
+              style: { height: 5 },
+              props: { fixed: true },
+              children: [],
+            },
+            {
+              type: 'VIEW',
+              box: {},
+              style: { height: 100 },
+              props: {},
+              children: [],
+            },
+          ],
+        },
+      ],
+    };
+
+    const layout = calcLayout(root);
+
+    const isFixed = node => node.props?.fixed === true;
+    const page1 = layout.children[0];
+    const page2 = layout.children[1];
+
+    // A plain fixed node (no minPresenceAhead) still renders on every page
+    expect(page1.children.some(isFixed)).toBe(true);
+    expect(page2.children.some(isFixed)).toBe(true);
+  });
+
   test('should break on a container whose children can not fit on a page', () => {
     const root = {
       type: 'DOCUMENT',

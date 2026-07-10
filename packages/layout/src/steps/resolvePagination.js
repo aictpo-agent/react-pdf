@@ -61,7 +61,12 @@ const splitNodes = (height, contentArea, nodes) => {
 
     if (isFixed(child)) {
       nextChildren.push(child);
-      currentChildren.push(child);
+
+      // Honor minPresenceAhead (and other break rules) for fixed nodes so a
+      // fixed header isn't left alone at the bottom of the current page when
+      // there isn't enough following content on it.
+      if (!shouldBreak) currentChildren.push(child);
+
       continue;
     }
 
