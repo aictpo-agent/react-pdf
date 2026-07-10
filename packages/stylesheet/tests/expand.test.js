@@ -211,6 +211,27 @@ describe('stylesheet transform', () => {
     expect(left.marginLeft).toBe(2);
   });
 
+  test('should expand margin auto to auto on every edge', () => {
+    const styles = expandStyles({ margin: 'auto' });
+
+    expect(styles.marginTop).toBe('auto');
+    expect(styles.marginRight).toBe('auto');
+    expect(styles.marginBottom).toBe('auto');
+    expect(styles.marginLeft).toBe('auto');
+  });
+
+  test('should keep per-edge margin auto value', () => {
+    const top = expandStyles({ marginTop: 'auto' });
+    const right = expandStyles({ marginRight: 'auto' });
+    const bottom = expandStyles({ marginBottom: 'auto' });
+    const left = expandStyles({ marginLeft: 'auto' });
+
+    expect(top.marginTop).toBe('auto');
+    expect(right.marginRight).toBe('auto');
+    expect(bottom.marginBottom).toBe('auto');
+    expect(left.marginLeft).toBe('auto');
+  });
+
   test('should keep normal margin values as it is', () => {
     const top = expandStyles({ marginTop: '1' });
     const right = expandStyles({ marginRight: '2' });

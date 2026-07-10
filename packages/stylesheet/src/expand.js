@@ -84,7 +84,10 @@ const processBorders = (key, value) => {
 const processBoxModel = (key, value) => {
   const match = matchBoxModel(value);
 
-  if (match) {
+  // R.match returns [] when the value has no numeric token (e.g. 'auto').
+  // An empty array is truthy, so guard on length to let keyword values like
+  // 'auto' pass through untouched instead of collapsing to undefined.
+  if (match.length) {
     if (key.match(/Top$/)) {
       return match[0];
     }
