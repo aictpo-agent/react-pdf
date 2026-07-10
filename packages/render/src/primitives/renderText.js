@@ -7,6 +7,7 @@ import advanceWidth from '@react-pdf/textkit/lib/run/advanceWidth';
 import ascent from '@react-pdf/textkit/lib/attributedString/ascent';
 
 import renderGlyphs from './renderGlyphs';
+import parseColor from '../utils/parseColor';
 
 const DEST_REGEXP = /^#.+/;
 
@@ -60,8 +61,13 @@ const renderRun = (ctx, run, options) => {
     ctx.rect(0, -height, runAdvanceWidth, height).stroke();
   }
 
-  ctx.fillColor(color);
-  ctx.fillOpacity(opacity);
+  if (color) {
+    const parsedColor = parseColor(color);
+    ctx.fillColor(parsedColor.value);
+    ctx.fillOpacity(R.defaultTo(parsedColor.opacity, opacity));
+  } else {
+    ctx.fillOpacity(opacity);
+  }
 
   if (link) {
     if (isSrcId(link)) {
@@ -105,8 +111,13 @@ const renderRun = (ctx, run, options) => {
 };
 
 const renderBackground = (ctx, rect, backgroundColor) => {
-  ctx.rect(rect.x, rect.y, rect.width, rect.height);
-  ctx.fill(backgroundColor);
+  const color = parseColor(backgroundColor);
+
+  ctx
+    .rect(rect.x, rect.y, rect.width, rect.height)
+    .fillColor(color.value)
+    .fillOpacity(color.opacity)
+    .fill();
 };
 
 const renderDecorationLine = (ctx, line) => {
