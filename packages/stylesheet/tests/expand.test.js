@@ -161,6 +161,12 @@ describe('stylesheet expand', () => {
     expand(expandStyles({ flex: '1 2 20%' }), expectedKeys);
   });
 
+  test('should expand numeric flex attribute', () => {
+    const expectedKeys = ['flexGrow', 'flexShrink', 'flexBasis'];
+
+    expand(expandStyles({ flex: 1 }), expectedKeys);
+  });
+
   test('should expand objectPosition attribute', () => {
     const expectedKeys = ['objectPositionX', 'objectPositionY'];
 

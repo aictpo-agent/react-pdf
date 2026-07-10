@@ -10,4 +10,14 @@ describe('stylesheet flex transform', () => {
       flexBasis: 'auto',
     });
   });
+
+  test('should process numeric flex value', () => {
+    const styles = processFlex('flex', 1);
+
+    expect(styles).toEqual({
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: 1,
+    });
+  });
 });
