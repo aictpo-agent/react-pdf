@@ -526,4 +526,28 @@ describe('stylesheet transform', () => {
     expect(stylesheet1.fontWeight).toBe(900);
     expect(stylesheet2.fontWeight).toBe(900);
   });
+
+  test('should keep flexBasis percentage longhand', () => {
+    const stylesheet = expandStyles({ flexBasis: '50%' });
+
+    expect(stylesheet.flexBasis).toBe('50%');
+  });
+
+  test('should keep flexBasis unit longhand', () => {
+    const stylesheet = expandStyles({ flexBasis: '20pt' });
+
+    expect(stylesheet.flexBasis).toBe('20pt');
+  });
+
+  test('should process flexBasis numeric longhand', () => {
+    const stylesheet = expandStyles({ flexBasis: 20 });
+
+    expect(stylesheet.flexBasis).toBe(20);
+  });
+
+  test('should keep flexBasis from flex shorthand', () => {
+    const stylesheet = expandStyles({ flex: '1 2 20%' });
+
+    expect(stylesheet.flexBasis).toBe('20%');
+  });
 });

@@ -184,7 +184,9 @@ const processFlexShrink = (key, value) => {
 const processFlexBasis = (key, value) => {
   if (isNumber(value)) return value;
   const matches = value.split(' ');
-  return matches[2];
+  // When used as a longhand (e.g. `flexBasis: '50%'`) there is a single
+  // token; only the `flex` shorthand supplies the 3rd (basis) token.
+  return matches.length > 1 ? matches[2] : value;
 };
 
 const keepSame = (key, value) => value;
