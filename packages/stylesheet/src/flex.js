@@ -1,7 +1,7 @@
 import { castFloat } from './utils';
 
 const processFlex = (key, value) => {
-  const matches = value.split(' ');
+  const matches = String(value).split(' ');
 
   const flexGrow = castFloat(matches[0] || value);
   const flexShrink = castFloat(matches[1] || value);
