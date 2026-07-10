@@ -184,7 +184,10 @@ const processFlexShrink = (key, value) => {
 const processFlexBasis = (key, value) => {
   if (isNumber(value)) return value;
   const matches = value.split(' ');
-  return matches[2];
+  // A directly-set flexBasis (e.g. "50%", "100pt", "auto") is a single token
+  // and should be used as-is. Only the multi-token `flex` shorthand
+  // (e.g. "1 2 20%") carries the basis in the third position.
+  return matches.length > 1 ? matches[2] : value;
 };
 
 const keepSame = (key, value) => value;

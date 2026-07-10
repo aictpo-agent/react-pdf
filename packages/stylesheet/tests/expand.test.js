@@ -161,6 +161,22 @@ describe('stylesheet expand', () => {
     expand(expandStyles({ flex: '1 2 20%' }), expectedKeys);
   });
 
+  test('should keep flexBasis from flex shorthand', () => {
+    expect(expandStyles({ flex: '1 2 20%' }).flexBasis).toBe('20%');
+  });
+
+  test('should keep directly-set percentage flexBasis', () => {
+    expect(expandStyles({ flexBasis: '50%' }).flexBasis).toBe('50%');
+  });
+
+  test('should keep directly-set unit flexBasis', () => {
+    expect(expandStyles({ flexBasis: '100pt' }).flexBasis).toBe('100pt');
+  });
+
+  test('should keep directly-set auto flexBasis', () => {
+    expect(expandStyles({ flexBasis: 'auto' }).flexBasis).toBe('auto');
+  });
+
   test('should expand objectPosition attribute', () => {
     const expectedKeys = ['objectPositionX', 'objectPositionY'];
 
