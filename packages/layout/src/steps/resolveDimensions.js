@@ -67,17 +67,12 @@ const isType = R.propEq('type');
 const isSvg = isType(P.Svg);
 const isText = isType(P.Text);
 const isNote = isType(P.Note);
-const isPage = isType(P.Page);
 const isImage = isType(P.Image);
 const isCanvas = isType(P.Canvas);
 const isTextInstance = isType(P.TextInstance);
 
 const setNodeHeight = node =>
-  R.ifElse(
-    isPage,
-    setHeight(node.box.height),
-    setHeight(node.box.height || node.style.height),
-  );
+  setHeight(node.box.height || node.style.height);
 
 /**
  * Set styles valeus into yoga node before layout calculation
