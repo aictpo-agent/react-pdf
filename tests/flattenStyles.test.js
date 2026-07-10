@@ -28,4 +28,41 @@ describe('flatten styles', () => {
 
     return expect(flatten).toEqual({ fontSize: 16, color: 'white' });
   });
+
+  test('should deep flatten nested array values with correct precedence', () => {
+    const styles = [
+      [{ color: 'red', fontSize: 16 }, { color: 'green' }],
+      { color: 'blue' },
+    ];
+    const flatten = StyleSheet.flatten(styles);
+
+    return expect(flatten).toEqual({ fontSize: 16, color: 'blue' });
+  });
+
+  test('should not leak numeric index keys from nested arrays', () => {
+    const styles = [[{ color: 'red' }, { color: 'green' }], { color: 'blue' }];
+    const flatten = StyleSheet.flatten(styles);
+
+    return expect(Object.keys(flatten)).toEqual(['color']);
+  });
+
+  test('should merge deeply nested arrays (3+ levels)', () => {
+    const styles = [
+      [[{ color: 'red' }, { fontWeight: 'bold' }], { color: 'green' }],
+      { color: 'blue' },
+    ];
+    const flatten = StyleSheet.flatten(styles);
+
+    return expect(flatten).toEqual({
+      fontWeight: 'bold',
+      color: 'blue',
+    });
+  });
+
+  test('should ignore null and undefined entries inside nested arrays', () => {
+    const styles = [[{ fontSize: 16 }, null, undefined], { color: 'blue' }];
+    const flatten = StyleSheet.flatten(styles);
+
+    return expect(flatten).toEqual({ fontSize: 16, color: 'blue' });
+  });
 });

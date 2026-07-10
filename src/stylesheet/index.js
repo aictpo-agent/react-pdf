@@ -9,7 +9,12 @@ const flatten = input => {
   }
 
   const result = input.reduce((acc, style) => {
-    if (style) {
+    if (Array.isArray(style)) {
+      const nested = flatten(style);
+      Object.keys(nested).forEach(key => {
+        acc[key] = nested[key];
+      });
+    } else if (style) {
       Object.keys(style).forEach(key => {
         if (style[key] !== null && style[key] !== undefined) {
           acc[key] = style[key];
